@@ -39,13 +39,43 @@ a {
     display: flex; 
     width: 1100px;
     margin: 0 auto;
+    border-radius: 24px
 }
 
 #bio-section {
-    background-color:#ffffff;
     display: flex;
-    width: 1100px;
-    margin: 0 auto;
+    align-items: flex-start; /* Aligns the top edges of the photo and text block */
+    justify-content: center; /* Centers the whole section on the page */
+    gap: 40px;               /* Space between the photo and the text */
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+#photo {
+    flex-shrink: 0;          /* Prevents the photo from squishing */
+}
+
+#photo img {
+    display: block;
+    border-radius: 12px;
+}
+
+#bio-text {
+    max-width: 600px;
+}
+
+#bio-text h1 {
+    margin-top: 0;           /* Removes default browser spacing above "Hello!" */
+}
+
+#bio-text {
+    margin: 20px 40px;
+    max-width: 650px;
+}
+
+#bio-text p {
+    margin-bottom: 18px;
+    line-height: 1.6;  
 }
 
 #name {
@@ -58,6 +88,124 @@ a {
     align-items: center;
     margin-right: 50px;
 }
+
+.F21 {
+    width: 1100px;
+    margin: 0 auto;
+}
+
+.Barbie {
+    width: 1100px;
+    margin: 0 auto;
+}
+
+.Royale-High {
+    width: 1100px;
+    margin: 0 auto;
+}
+
+.UGC {
+    width: 1100px;
+    margin: 0 auto;
+}
+
+.slideshow-wrapper {
+    position: relative; /* Anchors the arrow buttons to the edges */
+}
+
+.gallery-capsule {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 20px;
+    border-radius: 24px;
+    background-color: #c4c4c4;
+
+    /* Hide scrollbar for a cleaner slideshow look */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Edge/IE */
+
+    /* Keep your edge fadeout */
+    --fade-left: 0px;
+    --fade-right: 0px;
+    -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--fade-left),
+        black calc(100% - var(--fade-right)),
+        transparent
+    );
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black var(--fade-left),
+        black calc(100% - var(--fade-right)),
+        transparent
+    );
+}
+
+.gallery-capsule::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+.gallery-capsule img {
+    height: 450px;
+    width: auto;
+    flex-shrink: 0;
+    border-radius: 12px;
+    scroll-snap-align: center;
+}
+
+/* Slideshow Arrow Buttons */
+.slide-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(20, 20, 20, 0.75);
+    color: #ffffff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s ease, background-color 0.2s ease;
+}
+
+.slide-btn:hover {
+    background-color: rgba(0, 0, 0, 0.95);
+}
+
+.prev-btn {
+    left: 14px;
+}
+
+.next-btn {
+    right: 14px;
+}
+
+/* Hides the arrow smoothly when at the start or end */
+.slide-btn.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#photo img {
+    border-radius: 12px;
+    display: block; /* Removes the tiny extra space browsers add under inline images */
+}
+
+/* .F21 img {
+  max-width: 100%; 
+  height: auto;    
+  display: block;
+} */
 
 /* img {
   transition: 0.3s ease;
